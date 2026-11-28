@@ -129,6 +129,10 @@ Detection heuristics the script applies: body under a per-route byte floor;
 meta-refresh/JS-redirect stubs whose target is the original host; interstitial
 titles ("Just a moment", "Redirecting", "Google Search", "Attention Required").
 
+## Large official binary downloads
+
+If the download page is blocked, prefer a vendor-owned HTTPS CDN over executable mirrors. For a slow large archive, use resumable download or bounded parallel HTTP ranges only when the CDN supports them. Check each range's status (206), exact Content-Range, byte count and final size before extraction; verify vendor checksum/signature when available. Never execute a recovered HTML page as a binary.
+
 ## Proxy relays: don't
 
 Generic "web proxy" relays are man-in-the-middle by construction. Never send
