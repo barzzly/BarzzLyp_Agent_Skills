@@ -56,6 +56,12 @@ metadata:
    - Build JAR, inspect packaged `plugin.yml` and config resources, record artifact path.
    - Report compiled, packaged, headless-tested, live-tested, and deployed states separately.
 
+## Diagnose a disabled arena plugin
+
+1. Read the latest startup block from `Enabling` through the first exception and `Disabling`. If `/<plugin>:<command>` reports the plugin is disabled, diagnose startup first. Inspect `command` declarations in enabled `plugins/Skript/scripts/*.sk` separately: a script can claim the bare alias without a second duel JAR, but it does not explain a world-generator exception.
+2. Read the active data folder identified by that startup, especially after a rename or migration. Compare `world.name` case-insensitively with world folders and Multiverse dimension keys; inspect `auto-load`, generator and the plugin's structure-generation requirements. An already loaded world can be selected instead of a new plugin-generated one.
+3. If the plugin supports creating its own arena, select a dedicated name absent from both inventories. Back up the active config and verify only `world.name` changed; preserve existing worlds and scripts. Report the change as staged until an authorized restart shows successful initialization without a later disable. Test the namespaced command separately from the bare alias.
+
 ## Branding installed plugins
 
 1. After an authorized first start, confirm the named backend reached `Done` and each plugin enabled. Inspect its generated message and config files for the display prefix; do not change `table-prefix` for branding, because it selects database tables.

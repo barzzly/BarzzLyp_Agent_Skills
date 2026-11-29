@@ -50,6 +50,7 @@ platforms: [linux, macos, windows]
 - Never convert entire YAML to smallfont; technical tokens must remain executable.
 - Never copy retired shop tag permissions when live DeluxeTags defines different IDs.
 - Client connected to proxy lobby may report unknown commands; confirm intended backend before diagnosing GUI failure.
+- To verify a reported command-open failure, distinguish backend player-command execution from typing it through the client/proxy. Read the resulting inventory title and product slot without clicking. With a temporary console-only Skript probe, use `skript:skript reload <probe>` (bare `sk` may resolve to AureliumSkills), then unload and delete only that probe.
 - Protocol inventory data proves rows/slots/lore, not rendered resource-pack appearance. Label visual verification separately.
 
 ## Verification
