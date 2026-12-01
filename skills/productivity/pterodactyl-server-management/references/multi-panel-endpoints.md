@@ -15,11 +15,16 @@ PTERODACTYL_API_KEY=ptlc_...
 PTERODACTYL_CONSOLE_URL=https://panel.barzzly.com
 PTERODACTYL_CONSOLE_API_KEY=ptlc_...
 PTERODACTYL_CONSOLE_SSH_KEY=/home/barzzly/.ssh/id_panel_hermes
+
+# MineIDHost Panel (greeze, Zetriad Legend)
+PTERODACTYL_MINEIDHOST_URL=https://panel.mineidhost.com
+PTERODACTYL_MINEIDHOST_API_KEY=ptlc_...
 ```
 
 ### Resolution Rules:
 - If target server is `NOESANTARA BOT WA` (`400a3758`), `NOESANTARA RP REBEL` (`237a7813`), or `NOESANTARA VELOCITY` (`5067ef6a`), route to `PTERODACTYL_CONSOLE_URL` using `PTERODACTYL_CONSOLE_API_KEY`.
 - If target server is `ECORPG`, `JAWACAMP`, or other cluster servers under UltraServers, route to `PTERODACTYL_PANEL_URL` using `PTERODACTYL_API_KEY`.
+- If target server is `greeze` (`17802760`) or `Zetriad Legend` (`a0469cef`), route to `PTERODACTYL_MINEIDHOST_URL` using `PTERODACTYL_MINEIDHOST_API_KEY`.
 
 ---
 
