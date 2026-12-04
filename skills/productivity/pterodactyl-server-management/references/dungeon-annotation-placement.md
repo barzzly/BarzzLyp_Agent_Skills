@@ -23,6 +23,15 @@
 - Report jump paths and harasser gameplay untested unless client traversal verifies them. Readback and validators prove configuration, not gameplay. Reloaded templates apply to new runs; do not terminate active runs or claim their snapshots changed.
 - Clone Cuboss skill references into dungeon namespace when summons must use no-drop minions. Remove direct commands and codex/death rewards only from new variants, never shared pack.
 
+## Public dungeon reported inactive
+
+1. Resolve the live backend before diagnosing: when panel names overlap, compare power state and fresh plugin/world startup logs. An offline copy cannot establish current behavior.
+2. Run `nd list`, `nd info <id>`, `nd validate <id>` and `nd admin sessions` from console. For a PUBLIC arena, `IDLE` labels an empty session with no active boss round; it does not establish that the template is disabled or entry is blocked.
+3. For a missing boss, resolve its ID from `objectives.yml` → `boss-triggers`, run `mm mobs info <ID>`, and check the configured round interval and combat timeout. Registration does not prove a live spawn; the interval alone does not reveal the next spawn time.
+4. If checks pass, distinguish rejected `/nd enter <id>` (capture the exact denial) from successful entry into an empty arena (trace round timing and spawn logs). Do not force-spawn, reset sessions or change cooldowns merely to check status.
+
+For a public boss spawn failure, inspect the installed SpawnService.resolve/aboveBlock implementation. If it tries only the configured Y and one block higher, two stacked solid blocks return null before the provider is invoked, even when template validation succeeds. Probe exact block types using read-only `minecraft:execute in ... if block`, including headroom; a non-air block alone does not prove non-passability. Separate boss `spawn-location` from altar `location`. Do not remove terrain to fix a coordinate.
+
 ## Combat tuning and rollback
 
 1. Resolve live mob IDs from dungeon spawner.yml and objectives.yml boss-triggers; follow summons into their child variants. Do not scale unused bosses or shared external pack definitions.
